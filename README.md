@@ -1,6 +1,10 @@
 # FelixAutoClicker v2
 
+<img src="app-icon.png" alt="FelixAutoClicker icon" width="96" />
+
 A lightweight Windows desktop auto-clicker built in C# with Windows Forms. Clicks follow the mouse cursor.
+
+[![Download EXE](https://img.shields.io/badge/Download-Windows%20EXE-43de9d?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/pabotido/FelixAutoClicker/raw/refs/heads/main/FelixAutoClicker-v2.exe)
 
 ## Features
 
@@ -15,31 +19,29 @@ A lightweight Windows desktop auto-clicker built in C# with Windows Forms. Click
 
 ### Option 1: Download the portable executable (recommended)
 
-1. Sign in to GitHub with an account that has access to this private repository.
-2. Open [`FelixAutoClicker-v2.exe`](./FelixAutoClicker-v2.exe) and click **Download raw file**.
-3. Save the executable to a folder on your Windows PC. No installer is required.
-4. Double-click `FelixAutoClicker-v2.exe` to launch the application.
+1. [Download FelixAutoClicker-v2.exe](https://github.com/pabotido/FelixAutoClicker/raw/refs/heads/main/FelixAutoClicker-v2.exe) using the button above or this link.
+2. Save the executable to your Windows PC. No installer or ZIP archive is required.
+3. Double-click the EXE. Windows will request Administrator privileges via User Account Control (UAC); approve the prompt only if you trust the application. If you cancel, the app will not start.
 
 ### Option 2: Download the complete project
 
-1. Click the green **Code** button at the top of the repository.
-2. Select **Download ZIP** and extract the archive.
-3. Open the extracted folder and launch `FelixAutoClicker-v2.exe`, or follow the build instructions in the Source section below.
+1. Click **Code** → **Download ZIP**.
+2. Extract the archive and launch the EXE, or build it using the instructions below.
 
-**Requirements:** Windows with a compatible .NET Framework runtime. If Windows reports a missing runtime, install the required version from Microsoft before launching the app.
+**Requirements:** Windows with a compatible .NET Framework runtime. If Windows reports a missing runtime, install it from Microsoft before launching the app.
 
 ## Run
 
-On Windows, open `FelixAutoClicker-v2.exe`. Configure the click settings, choose a hotkey and toggle the tool on or off. Use it only in applications where input automation is permitted. Some games and services block or prohibit automated clicks; do not use it on CubeCraft or other servers that forbid autoclickers.
+Configure the click settings, choose a hotkey and toggle the tool on or off. Use it only in applications where input automation is permitted. Some games and services block or prohibit automated clicks; do not use it on CubeCraft or other servers that forbid autoclickers.
+
+The administrator request does not bypass UAC, game protections, or server rules.
 
 ## Source
 
-`FelixAutoClicker-v2.cs` is the original v2 C# source. It uses Windows Forms and Windows input APIs. The included EXE is the existing v2 build, not a new build from this repository.
-
-If the .NET Framework C# compiler is available on Windows, the source can be compiled from the project directory with:
+`FelixAutoClicker-v2.cs` is the original C# source. The executable includes a Windows application manifest requesting Administrator privileges and a custom icon. To reproduce these resources using the .NET Framework C# compiler on Windows, run this from the project directory:
 
 ```bat
-csc /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:FelixAutoClicker-v2.exe FelixAutoClicker-v2.cs
+csc /target:winexe /win32manifest:app.manifest /win32icon:app.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:FelixAutoClicker-v2.exe FelixAutoClicker-v2.cs
 ```
 
 This repository does not imply compatibility with every application or game.
